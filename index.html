@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>四六级成绩查询</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-live="polite">
+      <section id="queryView" class="view view-query">
+        <nav class="topbar" aria-label="页面导航">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">CET</span>
+            <span>四六级成绩查询</span>
+          </div>
+          <span class="nav-note">成绩查询 · 快速出分</span>
+        </nav>
+
+        <div class="query-layout">
+          <section class="intro">
+            <h1>输入姓名，查询你的四六级成绩。</h1>
+            <p>
+              系统将生成一个 0-750 的成绩分数。
+              分数大于 425 会进入祝贺场景，未达线则给你一点温柔鼓励。
+            </p>
+            <div class="score-scale" aria-label="分数区间示意">
+              <span>0</span>
+              <div class="scale-line">
+                <i style="left: 56.7%"></i>
+              </div>
+              <span>750</span>
+            </div>
+            <span class="pass-line">425 分通过线</span>
+          </section>
+
+          <form id="scoreForm" class="query-panel">
+            <label for="studentName">请输入姓名</label>
+            <div class="input-wrap">
+              <input
+                id="studentName"
+                name="studentName"
+                type="text"
+                autocomplete="name"
+                maxlength="16"
+                placeholder="例如：张三"
+                required
+              />
+            </div>
+            <button type="submit" class="primary-action">
+              <span aria-hidden="true">↗</span>
+              查询成绩
+            </button>
+            <p class="helper-text">点击后将直接跳转到成绩界面。</p>
+          </form>
+        </div>
+      </section>
+
+      <section id="resultView" class="view view-result hidden">
+        <nav class="topbar compact" aria-label="结果页导航">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">CET</span>
+            <span>考试成绩</span>
+          </div>
+          <button id="backButton" class="ghost-action" type="button">再查一次</button>
+        </nav>
+
+        <section class="result-card">
+          <div class="ticket">
+            <span>准考证号</span>
+            <strong id="ticketNumber">--</strong>
+          </div>
+          <div class="candidate">
+            <span>考生姓名</span>
+            <strong id="resultName">--</strong>
+          </div>
+          <div class="score-block">
+            <span>考试成绩</span>
+            <strong id="scoreValue">0</strong>
+            <em id="statusText">等待查询</em>
+          </div>
+          <div class="subscores" aria-label="单项成绩">
+            <div>
+              <span>听力</span>
+              <strong id="listenScore">--</strong>
+            </div>
+            <div>
+              <span>阅读</span>
+              <strong id="readScore">--</strong>
+            </div>
+            <div>
+              <span>写作翻译</span>
+              <strong id="writeScore">--</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="sceneModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="scene-card">
+        <button id="closeModal" class="close-action" type="button" aria-label="关闭弹窗">×</button>
+        <div id="sceneIcon" class="scene-icon" aria-hidden="true"></div>
+        <h2 id="modalTitle">恭喜通过</h2>
+        <p id="modalMessage"></p>
+        <button id="modalAgain" class="primary-action small" type="button">再查一次</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
